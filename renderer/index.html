@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharmacy Management System</title>
+    
+    <!-- Bootstrap 5 CSS (Local) -->
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons (Local) -->
+    <link href="../assets/css/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../assets/css/custom.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">
+                    <i class="bi bi-capsule me-2"></i>
+                    Pharmacy Management System
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#" onclick="showSection('dashboard')">
+                                <i class="bi bi-house-door me-1"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showSection('medicines')">
+                                <i class="bi bi-capsule me-1"></i>Medicines
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showSection('sales')">
+                                <i class="bi bi-receipt me-1"></i>Sales
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showSection('reports')">
+                                <i class="bi bi-graph-up me-1"></i>Reports
+                            </a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                                <i class="bi bi-gear me-1"></i>Settings
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#" onclick="showSection('developer')">
+                                    <i class="bi bi-code-slash me-1"></i>Developer Panel
+                                </a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#" onclick="backupDatabase()">
+                                    <i class="bi bi-download me-1"></i>Backup Database
+                                </a></li>
+                                <li><a class="dropdown-item" href="#" onclick="restoreDatabase()">
+                                    <i class="bi bi-upload me-1"></i>Restore Database
+                                </a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="container-fluid mt-3">
+            <!-- Dashboard Section -->
+            <div id="dashboard-section" class="content-section">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <div class="card bg-primary text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h4 id="total-medicines">0</h4>
+                                        <p class="mb-0">Total Medicines</p>
+                                    </div>
+                                    <div class="align-self-center">
+                                        <i class="bi bi-capsule fs-1"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card bg-success text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h4 id="total-sales">0</h4>
+                                        <p class="mb-0">Today's Sales</p>
+                                    </div>
+                                    <div class="align-self-center">
+                                        <i class="bi bi-currency-dollar fs-1"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card bg-warning text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h4 id="low-stock-count">0</h4>
+                                        <p class="mb-0">Low Stock Items</p>
+                                    </div>
+                                    <div class="align-self-center">
+                                        <i class="bi bi-exclamation-triangle fs-1"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card bg-danger text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h4 id="expiring-count">0</h4>
+                                        <p class="mb-0">Expiring Soon</p>
+                                    </div>
+                                    <div class="align-self-center">
+                                        <i class="bi bi-calendar-x fs-1"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Low Stock Alerts</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="low-stock-list">
+                                    <p class="text-muted">No low stock items</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Expiry Alerts</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="expiry-list">
+                                    <p class="text-muted">No expiring medicines</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Medicines Section -->
+            <div id="medicines-section" class="content-section" style="display: none;">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2>Medicine Management</h2>
+                    <button class="btn btn-primary" onclick="showAddMedicineModal()">
+                        <i class="bi bi-plus-circle me-1"></i>Add Medicine
+                    </button>
+                </div>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped" id="medicines-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Batch</th>
+                                        <th>Stock</th>
+                                        <th>Purchase Price</th>
+                                        <th>Sale Price</th>
+                                        <th>Expiry Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="medicines-tbody">
+                                    <!-- Medicine rows will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sales Section -->
+            <div id="sales-section" class="content-section" style="display: none;">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2>Sales Management</h2>
+                    <button class="btn btn-primary" onclick="showNewSaleModal()">
+                        <i class="bi bi-plus-circle me-1"></i>New Sale
+                    </button>
+                </div>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped" id="sales-table">
+                                <thead>
+                                    <tr>
+                                        <th>Invoice #</th>
+                                        <th>Customer</th>
+                                        <th>Amount</th>
+                                        <th>Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sales-tbody">
+                                    <!-- Sales rows will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Section -->
+            <div id="reports-section" class="content-section" style="display: none;">
+                <h2>Reports</h2>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Sales Report</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label class="form-label">Date Range</label>
+                                    <div class="row">
+                                        <div class="col">
+                                            <input type="date" class="form-control" id="report-start-date">
+                                        </div>
+                                        <div class="col">
+                                            <input type="date" class="form-control" id="report-end-date">
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary" onclick="generateSalesReport()">
+                                    Generate Report
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Stock Report</h5>
+                            </div>
+                            <div class="card-body">
+                                <button class="btn btn-info" onclick="generateStockReport()">
+                                    Generate Stock Report
+                                </button>
+                                <button class="btn btn-warning ms-2" onclick="generateExpiryReport()">
+                                    Expiry Report
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <div id="report-content">
+                                <p class="text-muted">Select a report type to view results</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Developer Section -->
+            <div id="developer-section" class="content-section" style="display: none;">
+                <h2>Developer Panel</h2>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Database Management</h5>
+                            </div>
+                            <div class="card-body">
+                                <button class="btn btn-success mb-2" onclick="backupDatabase()">
+                                    <i class="bi bi-download me-1"></i>Backup Database
+                                </button>
+                                <button class="btn btn-warning mb-2" onclick="restoreDatabase()">
+                                    <i class="bi bi-upload me-1"></i>Restore Database
+                                </button>
+                                <div id="backup-status" class="mt-2"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>System Information</h5>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>Version:</strong> 1.0.0</p>
+                                <p><strong>Database:</strong> SQLite</p>
+                                <p><strong>Platform:</strong> <span id="platform-info">Windows</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h5>Activity Logs</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Timestamp</th>
+                                        <th>Action</th>
+                                        <th>Details</th>
+                                        <th>User Type</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="activity-logs-tbody">
+                                    <!-- Activity logs will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals will be added here -->
+    <div id="modals-container"></div>
+
+    <!-- Bootstrap 5 JS (Local) -->
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/app.js"></script>
+    <script src="js/medicines.js"></script>
+    <script src="js/sales.js"></script>
+    <script src="js/reports.js"></script>
+    <script src="js/developer.js"></script>
+</body>
+</html>
