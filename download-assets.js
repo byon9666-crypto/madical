@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 
 // Create directories
-const assetsDir = path.join(__dirname, 'src', 'assets');
+const assetsDir = path.join(__dirname, 'assets');
 const cssDir = path.join(assetsDir, 'css');
 const jsDir = path.join(assetsDir, 'js');
 const iconsDir = path.join(assetsDir, 'icons');

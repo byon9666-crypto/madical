@@ -9,8 +9,8 @@ async function ensureDir(dir) {
 }
 
 async function generate() {
-  const srcSvg = path.join(__dirname, 'src', 'assets', 'icons', 'icon.svg');
-  const outRendererIcons = path.join(__dirname, 'src', 'assets', 'icons');
+  const srcSvg = path.join(__dirname, 'assets', 'icons', 'icon.svg');
+  const outRendererIcons = path.join(__dirname, 'assets', 'icons');
   const outRootIcons = path.join(__dirname, 'assets', 'icons');
 
   await ensureDir(outRendererIcons);
